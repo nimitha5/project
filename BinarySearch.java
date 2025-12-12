@@ -1,0 +1,56 @@
+// File: BinarySearch.java
+// This program implements Binary Search on a sorted array
+
+import java.util.Scanner;
+
+public class BinarySearch {
+
+    
+    public static int binarySearch(int[] arr, int target) {
+        int left = 0;
+        int right = arr.length - 1;
+
+        while (left <= right) {
+            int mid = left + (right - left) / 2; // Prevents overflow
+
+            if (arr[mid] == target) {
+                return mid; // Target found at index mid
+            }
+
+            if (arr[mid] < target) {
+                left = mid + 1; // Search in the right half
+            } else {
+                right = mid - 1; // Search in the left half
+            }
+        }
+
+        return -1;
+    }
+
+    // Main method for testing
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter the number of elements: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+        System.out.println("Enter sorted elements in ascending order:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.print("Enter the target element to search: ");
+        int target = sc.nextInt();
+
+        int result = binarySearch(arr, target);
+
+        if (result == -1) {
+            System.out.println("Element not found in the array.");
+        } else {
+            System.out.println("Element found at index: " + result);
+        }
+
+        sc.close();
+    }
+}
